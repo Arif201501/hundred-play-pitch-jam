@@ -36,6 +36,9 @@ REQUIRED_LABELS = ("Name:", "Hook:", "Core loop:", "Why replay:")
 
 def validate(entry: str) -> None:
     """Check the entry obeys the competition's four-line pitch rules."""
+    # Tolerate trailing blank lines / stray whitespace so a harmless
+    # trailing newline does not fail the four-line check.
+    entry = entry.strip()
     assert 1 <= len(entry) <= MAX_ENTRY_CHARS, (
         f"entry must be 1-{MAX_ENTRY_CHARS} characters, got {len(entry)}"
     )
